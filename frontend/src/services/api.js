@@ -1,4 +1,6 @@
-const API_URL = 'http://localhost:3000';
+const API_URL = import.meta.env.PROD
+  ? 'https://control-stock-api-hamm.onrender.com'
+  : 'http://localhost:3000';
 
 async function request(endpoint, options = {}) {
   const response = await fetch(`${API_URL}${endpoint}`, {
